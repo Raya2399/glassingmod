@@ -1,9 +1,11 @@
 package com.example.examplemod.mixin;
 
 import com.example.examplemod.client.glass.GenericWidgetGlass;
+import com.example.examplemod.client.glass.GlassTextFields;
 import com.example.examplemod.client.glass.WidgetRegistry;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.client.gui.components.EditBox;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -17,9 +19,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(AbstractWidget.class)
 public abstract class AbstractWidgetMixin {
 
-    @Inject(method = "render", at = @At("HEAD"))
+    @Inject(method = "render", at = @At("HEAD"), cancellable = true)
     private void liquidglass$before(GuiGraphics graphics, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
         AbstractWidget self = (AbstractWidget) (Object) this;
+        if (self instanceof EditBox box && GlassTextFields.handles(box)) {
+            ci.cancel(); // digambar sendiri sebagai pil kaca
+            return;
+        }
         WidgetRegistry.record(self);          // layar container
         GenericWidgetGlass.before(self, graphics); // layar lain (menu utama, daftar dunia, dst.)
     }
