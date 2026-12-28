@@ -1,0 +1,41 @@
+{
+    "blend": {
+        "func": "add",
+        "srcrgb": "srcalpha",
+        "dstrgb": "1-srcalpha"
+    },
+    "vertex": "examplemod:liquid_glass",
+    "fragment": "examplemod:liquid_panel",
+    "attributes": [ "Position", "UV0", "Color" ],
+    "samplers": [
+        { "name": "Sampler0" },
+        { "name": "Sampler1" }
+    ],
+    "uniforms": [
+        { "name": "ModelViewMat", "type": "matrix4x4", "count": 16, "values": [ 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0 ] },
+        { "name": "ProjMat", "type": "matrix4x4", "count": 16, "values": [ 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0 ] },
+        { "name": "ScreenSize",   "type": "float", "count": 2, "values": [ 1920.0, 1080.0 ] },
+        { "name": "PanelRect",    "type": "float", "count": 4, "values": [ 0.0, 0.0, 528.0, 498.0 ] },
+        { "name": "BandRect",     "type": "float", "count": 4, "values": [ 0.0, 0.0, 528.0, 498.0 ] },
+        { "name": "CellRect",     "type": "float", "count": 4, "values": [ 0.0, 0.0, 100.0, 100.0 ] },
+        { "name": "ExcludeRect",  "type": "float", "count": 4, "values": [ 0.0, 0.0, 0.0, 0.0 ] },
+        { "name": "CornerRadius", "type": "float", "count": 1, "values": [ 24.0 ] },
+        { "name": "BlurRadius",   "type": "float", "count": 1, "values": [ 20.0 ] },
+        { "name": "Bevel",        "type": "float", "count": 1, "values": [ 24.0 ] },
+        { "name": "Refraction",   "type": "float", "count": 1, "values": [ 24.0 ] },
+        { "name": "Dispersion",   "type": "float", "count": 1, "values": [ 0.2 ] },
+        { "name": "Saturation",   "type": "float", "count": 1, "values": [ 1.2 ] },
+        { "name": "Tint",         "type": "float", "count": 4, "values": [ 0.92, 0.95, 1.0, 0.28 ] },
+        { "name": "RimStrength",  "type": "float", "count": 1, "values": [ 0.6 ] },
+        { "name": "RimWidth",     "type": "float", "count": 1, "values": [ 7.0 ] },
+        { "name": "SpecPower",    "type": "float", "count": 1, "values": [ 3.0 ] },
+        { "name": "LightDir",     "type": "float", "count": 2, "values": [ -0.7, -0.7 ] },
+        { "name": "Mode",         "type": "float", "count": 1, "values": [ 0.0 ] },
+        { "name": "FillProbe",    "type": "float", "count": 2, "values": [ 0.0, 0.0 ] },
+        { "name": "TileProbe",    "type": "float", "count": 2, "values": [ 0.0, 0.0 ] },
+        { "name": "Probe",        "type": "float", "count": 2, "values": [ 0.0, 0.0 ] },
+        { "name": "CellTint",     "type": "float", "count": 4, "values": [ 1.0, 1.0, 1.0, 0.0 ] },
+        { "name": "CellStyle",    "type": "float", "count": 3, "values": [ 0.0, 0.0, 0.0 ] },
+        { "name": "BorderBand",   "type": "float", "count": 1, "values": [ 12.0 ] }
+    ]
+}

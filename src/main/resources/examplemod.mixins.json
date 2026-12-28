@@ -1,0 +1,19 @@
+{
+    "required": true,
+    "minVersion": "0.8",
+    "package": "com.example.examplemod.mixin",
+    "compatibilityLevel": "JAVA_17",
+    "refmap": "examplemod.refmap.json",
+    "client": [
+        "AbstractButtonMixin",
+        "AbstractWidgetMixin",
+        "AbstractSliderButtonMixin",
+        "GuiGraphicsMixin",
+        "RecipeBookTabButtonMixin",
+        "LockIconButtonMixin",
+        "ImageButtonMixin"
+    ],
+    "injectors": {
+        "defaultRequire": 1
+    }
+}
