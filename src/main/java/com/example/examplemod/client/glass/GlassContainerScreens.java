@@ -213,6 +213,9 @@ public final class GlassContainerScreens {
 
     @SubscribeEvent
     public static void onContainerBackground(ContainerScreenEvent.Render.Background event) {
+        if (event.getContainerScreen() instanceof GlassBeaconScreen) {
+            return; // layar ini menggambar kacanya sendiri
+        }
         if (DEBUG_OVERLAY) {
             drawDebug(event.getGuiGraphics(), event.getContainerScreen());
         }
@@ -284,6 +287,29 @@ public final class GlassContainerScreens {
 
         // widget yang tergambar sesudah ini diproses lewat processLate
         WidgetRegistry.markBackgroundDone();
+
+        // search bar creative dan rename bar anvil
+        GlassTextFields.draw(g, screen);
+    }
+
+    static boolean shaderReady() {
+        return panelShader != null;
+    }
+
+    /** Mengganti apa pun di dalam kotak ini (di atas panel utama) dengan pil kaca. */
+    static void drawPill(GuiGraphics g, int x, int y, int w, int h, GlassStyle cell) {
+        ShaderInstance shader = panelShader;
+        if (shader == null || mainRect == null || !WORLD.ready()) {
+            return;
+        }
+        g.flush();
+        float scale = guiScale();
+        setupPanelShader(shader, mainRect[0], mainRect[1], mainRect[2], mainRect[3], 0f);
+        setBandRect(shader, x, y, w, h);
+        setCellRect(shader, x, y, w, h);
+        setCell(shader, cell, h * 0.5f * scale, scale);
+        drawPass(g, shader, x, y, w, h, 7f);
+        resetCell(shader);
     }
 
     /**
