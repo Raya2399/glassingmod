@@ -93,7 +93,7 @@ public final class WidgetRegistry {
             kind = Kind.ICON_BUTTON; // tombol buku resep
         } else if (w instanceof EditBox) {
             kind = Kind.FIELD; // kolom pencarian
-        } else if (w instanceof AbstractButton && w.getClass().getName().contains("BeaconScreen")) {
+        } else if (w instanceof AbstractButton && w.getClass().getName().contains("inventory.BeaconScreen")) {
             kind = Kind.BEACON_BUTTON; // tombol beacon (centang, X, ikon efek): class privat di BeaconScreen
         } else {
             return;
