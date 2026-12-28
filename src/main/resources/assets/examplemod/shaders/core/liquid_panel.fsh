@@ -166,6 +166,8 @@ void main() {
         bool undrawn = all(lessThan(abs(vanilla - worldPx), vec3(0.5 / 255.0)));
         chrome = (nearEdge && isChromeGray(vanilla)) || isColor(vanilla, FILL_GRAY) || isMidGray(vanilla)
               || (tsd < 0.0 && undrawn);
+    } else if (Mode > 6.5) {
+        chrome = true;   // pil kolom teks: ganti semua piksel di dalam kotaknya
     } else {
         // widget generik (mis. tombol ikon di menu utama): piksel yang warnanya sama dengan isi latar tombol
         // (dibaca dari FillProbe) dan garis netral di pita tepi diganti kaca; ikon berwarna dibiarkan
