@@ -4,8 +4,8 @@
         "srcrgb": "srcalpha",
         "dstrgb": "1-srcalpha"
     },
-    "vertex": "examplemod:liquid_glass",
-    "fragment": "examplemod:liquid_glass",
+    "vertex": "glassing:liquid_glass",
+    "fragment": "glassing:liquid_glass",
     "attributes": [ "Position", "UV0", "Color" ],
     "samplers": [
         { "name": "Sampler0" }
