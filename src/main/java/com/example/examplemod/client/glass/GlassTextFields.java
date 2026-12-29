@@ -1,8 +1,8 @@
 package com.example.examplemod.client.glass;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.events.GuiEventListener;
@@ -10,8 +10,6 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.AnvilScreen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
-import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ScreenEvent;
@@ -27,12 +25,6 @@ import java.util.WeakHashMap;
  */
 @Mod.EventBusSubscriber(modid = LiquidGlassShaders.MODID, value = Dist.CLIENT)
 public final class GlassTextFields {
-
-    private static final ResourceLocation FONT = new ResourceLocation(LiquidGlassShaders.MODID, "ui");
-    private static final ResourceLocation SEARCH_ICON =
-            new ResourceLocation(LiquidGlassShaders.MODID, "textures/gui/icon_search.png");
-    private static final ResourceLocation PENCIL_ICON =
-            new ResourceLocation(LiquidGlassShaders.MODID, "textures/gui/icon_pencil.png");
 
     private static final int CURSOR = 0xFF5BD0F5;
     private static final int SELECTION = 0x665BD0F5;
@@ -61,6 +53,16 @@ public final class GlassTextFields {
                 && screen.children().contains(box);
     }
 
+    /** true kalau judul tab creative harus disembunyikan karena tertutup search bar. */
+    public static boolean hidesTitle(Screen screen) {
+        for (GuiEventListener child : screen.children()) {
+            if (child instanceof EditBox box && box.visible && handles(box)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     static void draw(GuiGraphics g, AbstractContainerScreen<?> screen) {
         for (GuiEventListener child : screen.children()) {
             if (!(child instanceof EditBox box) || !box.visible || !handles(box)) {
@@ -72,18 +74,19 @@ public final class GlassTextFields {
                 boolean editable = anvil.getMenu().getSlot(0).hasItem();
                 // posisi sama dengan kolom nama vanilla: (59, 20), 110x16
                 field(g, box, left + 59, top + 20, 110, 16, 7, 15, "Item name...", editable);
-                icon(g, PENCIL_ICON, left + 156, top + 24);
+                icon(g, GlassIcons.PENCIL, left + 156, top + 24);
             } else {
-                // menutupi kotak pencarian vanilla: (80, 4) sampai (170, 16)
-                field(g, box, left + 78, top + 3, 95, 14, 16, 6, "Search items...", true);
-                icon(g, SEARCH_ICON, left + 83, top + 6);
+                // selebar panel, sekaligus menutupi kotak pencarian vanilla (80..170)
+                field(g, box, left + 8, top + 3, 179, 14, 17, 8, "Search items...", true);
+                icon(g, GlassIcons.SEARCH, left + 13, top + 6);
             }
         }
     }
 
-    private static void icon(GuiGraphics g, ResourceLocation texture, int x, int y) {
-        RenderSystem.enableBlend();
-        g.blit(texture, x, y, 8, 8, 0f, 0f, 64, 64, 64, 64);
+    private static void icon(GuiGraphics g, GlassIcons icon, int x, int y) {
+        g.setColor(0.72f, 0.74f, 0.77f, 1f);
+        icon.draw(g, x, y, 8);
+        g.setColor(1f, 1f, 1f, 1f);
     }
 
     private static void field(GuiGraphics g, EditBox box, int x, int y, int w, int h,
@@ -116,9 +119,9 @@ public final class GlassTextFields {
                     textX - scroll + width(value.substring(0, end)), textY + 9, SELECTION);
         }
         if (value.isEmpty()) {
-            g.drawString(Minecraft.getInstance().font, styled(placeholder), textX + 1, textY, 0xFFA7ABB3, false);
+            g.drawString(Minecraft.getInstance().font, placeholder, textX + 1, textY, 0xFFA7ABB3, true);
         } else {
-            g.drawString(Minecraft.getInstance().font, styled(value), textX - scroll, textY, 0xFFFFFFFF, false);
+            g.drawString(Minecraft.getInstance().font, value, textX - scroll, textY, 0xFFFFFFFF, true);
         }
         if (editable && box.isFocused() && Util.getMillis() / 500L % 2L == 0L) {
             int cx = textX - scroll + cursorX;
@@ -127,31 +130,23 @@ public final class GlassTextFields {
         g.disableScissor();
     }
 
-    /** Klik di teks: posisi kursor dihitung ulang memakai lebar huruf font mod. */
+    /** Klik di teks: posisi kursor dihitung ulang memakai geseran teks milik pil. */
     @SubscribeEvent
     public static void onClick(ScreenEvent.MouseButtonPressed.Post event) {
         if (event.getButton() != 0) {
             return;
         }
+        Font font = Minecraft.getInstance().font;
         for (GuiEventListener child : event.getScreen().children()) {
             if (child instanceof EditBox box && box.visible && handles(box)
                     && box.isMouseOver(event.getMouseX(), event.getMouseY())) {
                 int target = (int) event.getMouseX() - box.getX() + SCROLL.getOrDefault(box, 0);
-                String value = box.getValue();
-                int index = 0;
-                while (index < value.length() && width(value.substring(0, index + 1)) <= target) {
-                    index++;
-                }
-                box.moveCursorTo(index);
+                box.moveCursorTo(font.plainSubstrByWidth(box.getValue(), target).length());
             }
         }
     }
 
-    private static Component styled(String text) {
-        return Component.literal(text).withStyle(s -> s.withFont(FONT));
-    }
-
     private static int width(String text) {
-        return Minecraft.getInstance().font.width(styled(text));
+        return Minecraft.getInstance().font.width(text);
     }
 }

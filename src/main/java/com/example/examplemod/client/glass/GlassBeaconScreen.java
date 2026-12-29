@@ -11,7 +11,6 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ServerboundSetBeaconPacket;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Inventory;
@@ -35,11 +34,6 @@ public class GlassBeaconScreen extends AbstractContainerScreen<BeaconMenu> {
     private static final int BOTTOM_Y = 105;
     private static final int BOTTOM_H = 114;
 
-    private static final ResourceLocation RING = gui("glow_ring");
-    private static final ResourceLocation CHECK = gui("icon_check");
-    private static final ResourceLocation CROSS = gui("icon_cross");
-    private static final ResourceLocation TITLE_FONT = new ResourceLocation(LiquidGlassShaders.MODID, "ui_title");
-
     private static final GlassStyle PANEL = style(9f, 6f, 8f, 8f, 0.45f, 0.7f);
     private static final GlassStyle SLOT = style(4f, 1.5f, 4f, 3f, 0.10f, 0.5f);
     private static final GlassStyle BUTTON = style(5f, 1.5f, 4f, 3f, 0.12f, 0.8f);
@@ -62,10 +56,6 @@ public class GlassBeaconScreen extends AbstractContainerScreen<BeaconMenu> {
         super(menu, inventory, title);
         this.imageWidth = 230;
         this.imageHeight = 219;
-    }
-
-    private static ResourceLocation gui(String name) {
-        return new ResourceLocation(LiquidGlassShaders.MODID, "textures/gui/" + name + ".png");
     }
 
     private static GlassStyle style(float radius, float blur, float bevel, float refraction, float tint, float rim) {
@@ -95,9 +85,9 @@ public class GlassBeaconScreen extends AbstractContainerScreen<BeaconMenu> {
         addPower(MobEffects.REGENERATION, 3, false, 148, 49);
         addPower(null, 3, true, 175, 49); // tingkat II dari efek primary
 
-        confirm = addRenderableWidget(new ActionButton(leftPos + 164, topPos + 108, CHECK,
+        confirm = addRenderableWidget(new ActionButton(leftPos + 164, topPos + 108, GlassIcons.CHECK,
                 CommonComponents.GUI_DONE, this::confirm));
-        addRenderableWidget(new ActionButton(leftPos + 190, topPos + 108, CROSS,
+        addRenderableWidget(new ActionButton(leftPos + 190, topPos + 108, GlassIcons.CROSS,
                 CommonComponents.GUI_CANCEL, () -> minecraft.player.closeContainer()));
         refresh();
     }
@@ -179,8 +169,8 @@ public class GlassBeaconScreen extends AbstractContainerScreen<BeaconMenu> {
     }
 
     private void drawTitle(GuiGraphics g, String key, int centerX) {
-        Component text = Component.translatable(key).withStyle(s -> s.withFont(TITLE_FONT));
-        g.drawString(font, text, centerX - font.width(text) / 2, 7, 0xFFFFFFFF, false);
+        Component text = Component.translatable(key);
+        g.drawString(font, text, centerX - font.width(text) / 2, 7, 0xFFFFFFFF, true);
     }
 
     /** Ikon piramida + beacon, digambar di grid 40x40 lalu diperkecil setengah. lit = jumlah lapis menyala. */
@@ -258,13 +248,13 @@ public class GlassBeaconScreen extends AbstractContainerScreen<BeaconMenu> {
 
             RenderSystem.enableBlend();
             if (selected) {
-                g.blit(RING, getX() - 3, getY() - 3, 28, 28, 0f, 0f, 112, 112, 112, 112);
+                GlassIcons.RING.draw(g, getX() - 3, getY() - 3, 28);
             }
             if (effect == null) {
                 return;
             }
             TextureAtlasSprite icon = Minecraft.getInstance().getMobEffectTextures().get(effect);
-            g.setColor(1f, 1f, 1f, active ? 1f : 0.35f);
+            g.setColor(1f, 1f, 1f, active ? 1f : 0.65f);
             g.blit(getX() + 2, getY() + 2, 0, 18, 18, icon);
             g.setColor(1f, 1f, 1f, 1f);
             if (upgrade) {
@@ -279,10 +269,10 @@ public class GlassBeaconScreen extends AbstractContainerScreen<BeaconMenu> {
     }
 
     private static class ActionButton extends AbstractButton {
-        private final ResourceLocation icon;
+        private final GlassIcons icon;
         private final Runnable action;
 
-        ActionButton(int x, int y, ResourceLocation icon, Component label, Runnable action) {
+        ActionButton(int x, int y, GlassIcons icon, Component label, Runnable action) {
             super(x, y, 22, 22, label);
             this.icon = icon;
             this.action = action;
@@ -301,7 +291,7 @@ public class GlassBeaconScreen extends AbstractContainerScreen<BeaconMenu> {
             LiquidGlass.draw(g, getX(), getY(), getWidth(), getHeight(), BUTTON);
             RenderSystem.enableBlend();
             g.setColor(1f, 1f, 1f, active ? 1f : 0.35f);
-            g.blit(icon, getX() + 5, getY() + 5, 12, 12, 0f, 0f, 64, 64, 64, 64);
+            icon.draw(g, getX() + 5, getY() + 5, 12);
             g.setColor(1f, 1f, 1f, 1f);
         }
 
