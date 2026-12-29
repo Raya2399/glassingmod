@@ -8,6 +8,7 @@
         "AbstractButtonMixin",
         "AbstractWidgetMixin",
         "AbstractSliderButtonMixin",
+        "CreativeModeInventoryScreenMixin",
         "GuiGraphicsMixin",
         "RecipeBookTabButtonMixin",
         "LockIconButtonMixin",
