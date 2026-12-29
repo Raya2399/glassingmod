@@ -6,6 +6,7 @@
     "refmap": "examplemod.refmap.json",
     "client": [
         "AbstractButtonMixin",
+        "AbstractSelectionListMixin",
         "AbstractWidgetMixin",
         "AbstractSliderButtonMixin",
         "CreativeModeInventoryScreenMixin",
