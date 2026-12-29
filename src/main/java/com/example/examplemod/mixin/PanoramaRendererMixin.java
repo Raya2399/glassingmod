@@ -1,6 +1,6 @@
-package com.example.examplemod.mixin;
+package com.finn.glassing.mixin;
 
-import com.example.examplemod.client.glass.GlassWallpaper;
+import com.finn.glassing.client.glass.GlassWallpaper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.PanoramaRenderer;

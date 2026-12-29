@@ -1,8 +1,8 @@
-package com.example.examplemod.mixin;
+package com.finn.glassing.mixin;
 
-import com.example.examplemod.client.glass.GenericWidgetGlass;
-import com.example.examplemod.client.glass.GlassTextFields;
-import com.example.examplemod.client.glass.WidgetRegistry;
+import com.finn.glassing.client.glass.GenericWidgetGlass;
+import com.finn.glassing.client.glass.GlassTextFields;
+import com.finn.glassing.client.glass.WidgetRegistry;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.EditBox;

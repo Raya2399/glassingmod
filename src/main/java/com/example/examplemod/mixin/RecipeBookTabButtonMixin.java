@@ -1,5 +1,6 @@
-package com.example.examplemod.mixin;
+package com.finn.glassing.mixin;
 
+import com.finn.glassing.client.glass.GlassPolicy;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.recipebook.RecipeBookTabButton;
 import net.minecraft.client.renderer.entity.ItemRenderer;
@@ -28,6 +29,9 @@ public abstract class RecipeBookTabButtonMixin {
     @Inject(method = RENDER_ICON, at = @At("HEAD"), require = 0)
     private void liquidglass$iconBegin(GuiGraphics graphics, ItemRenderer renderer, CallbackInfo ci) {
         RecipeBookTabButton self = (RecipeBookTabButton) (Object) this;
+        if (!GlassPolicy.supports(self)) {
+            return;
+        }
         // pusat lingkaran kaca: kotak 27x27 di (x + 3, y)
         float cx = self.getX() + 3f + 13.5f;
         float cy = self.getY() + 13.5f;
@@ -41,6 +45,8 @@ public abstract class RecipeBookTabButtonMixin {
 
     @Inject(method = RENDER_ICON, at = @At("RETURN"), require = 0)
     private void liquidglass$iconEnd(GuiGraphics graphics, ItemRenderer renderer, CallbackInfo ci) {
-        graphics.pose().popPose();
+        if (GlassPolicy.supports((RecipeBookTabButton) (Object) this)) {
+            graphics.pose().popPose();
+        }
     }
 }

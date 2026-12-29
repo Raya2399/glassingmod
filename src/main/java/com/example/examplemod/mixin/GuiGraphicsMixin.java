@@ -1,6 +1,6 @@
-package com.example.examplemod.mixin;
+package com.finn.glassing.mixin;
 
-import com.example.examplemod.client.glass.WidgetRegistry;
+import com.finn.glassing.client.glass.WidgetRegistry;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 import org.spongepowered.asm.mixin.Mixin;

@@ -1,6 +1,6 @@
-package com.example.examplemod.mixin;
+package com.finn.glassing.mixin;
 
-import com.example.examplemod.client.glass.GlassScrollbar;
+import com.finn.glassing.client.glass.GlassScrollbar;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractSelectionList;
 import org.spongepowered.asm.mixin.Mixin;

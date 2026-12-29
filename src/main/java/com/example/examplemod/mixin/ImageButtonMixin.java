@@ -1,6 +1,7 @@
-package com.example.examplemod.mixin;
+package com.finn.glassing.mixin;
 
-import com.example.examplemod.client.glass.GlassImageButtonRenderer;
+import com.finn.glassing.client.glass.GlassPolicy;
+import com.finn.glassing.client.glass.GlassImageButtonRenderer;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.ImageButton;
 import org.spongepowered.asm.mixin.Mixin;
@@ -22,7 +23,7 @@ public abstract class ImageButtonMixin {
     @Inject(method = "renderWidget", at = @At("HEAD"), cancellable = true, require = 0)
     private void liquidglass$renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
         ImageButton self = (ImageButton) (Object) this;
-        if (!GlassImageButtonRenderer.appliesTo(self)) {
+        if (!GlassPolicy.supports(self) || !GlassImageButtonRenderer.appliesTo(self)) {
             return;
         }
         liquidglass$hover = GlassImageButtonRenderer.render(self, graphics, liquidglass$hover);
