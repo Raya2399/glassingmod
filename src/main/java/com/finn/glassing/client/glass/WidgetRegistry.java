@@ -1,4 +1,4 @@
-package com.example.examplemod.client.glass;
+package com.finn.glassing.client.glass;
 
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractButton;
@@ -76,7 +76,7 @@ public final class WidgetRegistry {
 
     /** Dipanggil di awal AbstractWidget.render. */
     public static void record(AbstractWidget w) {
-        if (!active || !w.visible) {
+        if (!active || !w.visible || !GlassPolicy.supports(w)) {
             return;
         }
         Kind kind;

@@ -1,4 +1,4 @@
-package com.example.examplemod.client.glass;
+package com.finn.glassing.client.glass;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;

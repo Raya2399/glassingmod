@@ -1,4 +1,4 @@
-package com.example.examplemod.client.glass;
+package com.finn.glassing.client.glass;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -69,7 +69,7 @@ public final class GenericWidgetGlass {
     /** Dipanggil di awal AbstractWidget.render. */
     public static void before(AbstractWidget w, GuiGraphics g) {
         pending = false;
-        if (WidgetRegistry.isActive() || !w.visible) {
+        if (WidgetRegistry.isActive() || !w.visible || !GlassPolicy.supports(w)) {
             return;
         }
         if (!isIcon(w) && !isField(w)) {

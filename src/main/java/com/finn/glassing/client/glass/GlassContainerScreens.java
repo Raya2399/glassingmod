@@ -1,4 +1,4 @@
-package com.example.examplemod.client.glass;
+package com.finn.glassing.client.glass;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
@@ -191,7 +191,7 @@ public final class GlassContainerScreens {
 
     @SubscribeEvent
     public static void onScreenRenderPre(ScreenEvent.Render.Pre event) {
-        if (event.getScreen() instanceof AbstractContainerScreen<?>) {
+        if (event.getScreen() instanceof AbstractContainerScreen<?> && GlassPolicy.supports(event.getScreen())) {
             WORLD.grab(event.getGuiGraphics());
             mainRect = null;
             recipeRect = null;
@@ -206,15 +206,17 @@ public final class GlassContainerScreens {
 
     @SubscribeEvent
     public static void onBackgroundRendered(ScreenEvent.BackgroundRendered event) {
-        if (REMOVE_VANILLA_DIM && event.getScreen() instanceof AbstractContainerScreen<?>) {
+        if (REMOVE_VANILLA_DIM && event.getScreen() instanceof AbstractContainerScreen<?>
+                && GlassPolicy.supports(event.getScreen())) {
             WORLD.restore(event.getGuiGraphics());
         }
     }
 
     @SubscribeEvent
     public static void onContainerBackground(ContainerScreenEvent.Render.Background event) {
-        if (event.getContainerScreen() instanceof GlassBeaconScreen) {
-            return; // layar ini menggambar kacanya sendiri
+        if (event.getContainerScreen() instanceof GlassBeaconScreen
+                || !GlassPolicy.supports(event.getContainerScreen())) {
+            return; // beacon menggambar kacanya sendiri; layar mod lain dibiarkan
         }
         if (DEBUG_OVERLAY) {
             drawDebug(event.getGuiGraphics(), event.getContainerScreen());

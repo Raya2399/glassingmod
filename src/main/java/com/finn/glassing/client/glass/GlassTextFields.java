@@ -1,4 +1,4 @@
-package com.example.examplemod.client.glass;
+package com.finn.glassing.client.glass;
 
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
@@ -49,6 +49,7 @@ public final class GlassTextFields {
     public static boolean handles(EditBox box) {
         Screen screen = Minecraft.getInstance().screen;
         return (screen instanceof AnvilScreen || screen instanceof CreativeModeInventoryScreen)
+                && GlassPolicy.supports(screen)
                 && GlassContainerScreens.shaderReady()
                 && screen.children().contains(box);
     }

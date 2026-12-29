@@ -1,4 +1,4 @@
-package com.example.examplemod.client.glass;
+package com.finn.glassing.client.glass;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.BeaconScreen;
@@ -17,7 +17,7 @@ public final class GlassScreenSwap {
     public static void onOpening(ScreenEvent.Opening event) {
         Minecraft mc = Minecraft.getInstance();
         // shader gagal dimuat: biarkan beacon vanilla
-        if (event.getNewScreen() instanceof BeaconScreen screen && mc.player != null
+        if (event.getNewScreen() instanceof BeaconScreen screen && screen.getClass() == BeaconScreen.class && mc.player != null
                 && LiquidGlassShaders.get() != null && GlassContainerScreens.shaderReady()) {
             event.setNewScreen(new GlassBeaconScreen(screen.getMenu(), mc.player.getInventory(), screen.getTitle()));
         }

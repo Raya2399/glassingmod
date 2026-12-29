@@ -1,4 +1,4 @@
-package com.example.examplemod.client.glass;
+package com.finn.glassing.client.glass;
 
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import net.minecraft.client.renderer.ShaderInstance;
@@ -24,7 +24,7 @@ import java.io.IOException;
 public final class LiquidGlassShaders {
 
     /** GANTI dengan MOD_ID mod kamu. */
-    public static final String MODID = "examplemod";
+    public static final String MODID = "glassing";
 
     private static ShaderInstance liquidGlass;
 

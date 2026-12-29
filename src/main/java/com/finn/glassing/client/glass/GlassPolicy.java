@@ -1,20 +1,34 @@
-package com.example.examplemod.client.glass;
+package com.finn.glassing.client.glass;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.TitleScreen;
 
-/** Aturan di layar mana tampilan kaca dipakai. */
+/**
+ * Menentukan di mana efek kaca boleh dipakai. Layar dan widget buatan mod lain sengaja
+ * dibiarkan apa adanya, karena tekstur dan tata letaknya tidak bisa ditebak.
+ */
 public final class GlassPolicy {
 
-    /**
-     * false = menu utama sepenuhnya bawaan (panorama, tombol vanilla, ikon bahasa/aksesibilitas vanilla).
-     * true  = tombol-tombol menu utama jadi kaca (panorama tetap bawaan).
-     */
     public static final boolean TITLE_SCREEN_GLASS = true;
 
     private GlassPolicy() {}
 
-    /** true kalau layar yang sedang tampil harus memakai gambar vanilla. */
+    public static boolean supports(Screen screen) {
+        return screen != null && isBuiltIn(screen.getClass());
+    }
+
+    public static boolean supports(AbstractWidget widget) {
+        return supports(Minecraft.getInstance().screen) && isBuiltIn(widget.getClass());
+    }
+
+    private static boolean isBuiltIn(Class<?> type) {
+        String name = type.getName();
+        return name.startsWith("net.minecraft.") || name.startsWith("net.minecraftforge.")
+                || name.startsWith("com.mojang.") || name.startsWith("com.finn.glassing.");
+    }
+
     public static boolean isVanillaScreen() {
         return !TITLE_SCREEN_GLASS && Minecraft.getInstance().screen instanceof TitleScreen;
     }

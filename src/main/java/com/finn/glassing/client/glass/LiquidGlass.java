@@ -1,4 +1,4 @@
-package com.example.examplemod.client.glass;
+package com.finn.glassing.client.glass;
 
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.pipeline.TextureTarget;
@@ -44,6 +44,7 @@ public final class LiquidGlass {
         RenderTarget main = Minecraft.getInstance().getMainRenderTarget();
         ensureTarget(main.width, main.height);
 
+        int previous = GL11.glGetInteger(GL30.GL_DRAW_FRAMEBUFFER_BINDING);
         GlStateManager._glBindFramebuffer(GL30.GL_READ_FRAMEBUFFER, main.frameBufferId);
         GlStateManager._glBindFramebuffer(GL30.GL_DRAW_FRAMEBUFFER, capture.frameBufferId);
         GL30.glBlitFramebuffer(
@@ -51,8 +52,7 @@ public final class LiquidGlass {
                 0, 0, capture.width, capture.height,
                 GL11.GL_COLOR_BUFFER_BIT, GL11.GL_NEAREST);
 
-        // kembalikan target gambar ke framebuffer utama
-        main.bindWrite(true);
+        GlStateManager._glBindFramebuffer(GL30.GL_FRAMEBUFFER, previous);
     }
 
     /**
@@ -81,13 +81,14 @@ public final class LiquidGlass {
             return;
         }
 
+        int previous = GL11.glGetInteger(GL30.GL_DRAW_FRAMEBUFFER_BINDING);
         GlStateManager._glBindFramebuffer(GL30.GL_READ_FRAMEBUFFER, main.frameBufferId);
         GlStateManager._glBindFramebuffer(GL30.GL_DRAW_FRAMEBUFFER, capture.frameBufferId);
         GL30.glBlitFramebuffer(
                 x0, gy0, x1, gy1,
                 x0, gy0, x1, gy1,
                 GL11.GL_COLOR_BUFFER_BIT, GL11.GL_NEAREST);
-        main.bindWrite(true);
+        GlStateManager._glBindFramebuffer(GL30.GL_FRAMEBUFFER, previous);
     }
 
     /** Menggambar satu panel liquid glass. Koordinat dalam GUI pixel (sama seperti GuiGraphics.fill). */

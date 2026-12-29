@@ -1,5 +1,6 @@
-package com.example.examplemod.client.glass;
+package com.finn.glassing.client.glass;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 
 /** Scrollbar daftar (Video Settings, Controls, daftar dunia, dst.) jadi alur + gagang kaca berbentuk pil. */
@@ -34,7 +35,7 @@ public final class GlassScrollbar {
 
     /** false = bukan bagian scrollbar (atau shader tidak ada), biarkan vanilla yang menggambar. */
     public static boolean replace(GuiGraphics g, int x1, int y1, int x2, int y2, int color) {
-        if (LiquidGlassShaders.get() == null) {
+        if (LiquidGlassShaders.get() == null || !GlassPolicy.supports(Minecraft.getInstance().screen)) {
             return false;
         }
         switch (color) {
