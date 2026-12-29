@@ -1,0 +1,21 @@
+{
+    "required": true,
+    "minVersion": "0.8",
+    "package": "com.finn.glassing.mixin",
+    "compatibilityLevel": "JAVA_17",
+    "refmap": "glassing.refmap.json",
+    "client": [
+        "AbstractButtonMixin",
+        "AbstractSelectionListMixin",
+        "AbstractWidgetMixin",
+        "AbstractSliderButtonMixin",
+        "CreativeModeInventoryScreenMixin",
+        "GuiGraphicsMixin",
+        "RecipeBookTabButtonMixin",
+        "LockIconButtonMixin",
+        "ImageButtonMixin"
+    ],
+    "injectors": {
+        "defaultRequire": 0
+    }
+}
